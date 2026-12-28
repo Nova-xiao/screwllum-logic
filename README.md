@@ -1,4 +1,4 @@
-# 螺丝咕姆逻辑（screwllum-logic）`v2.0.1`
+# 螺丝咕姆逻辑（screwllum-logic）`v2.0.2`
 
 <p align="center">
   <img src="./assets/mark.svg" alt="螺丝咕姆逻辑图标" width="96" />
@@ -13,7 +13,7 @@
 ```text
 .
 ├── .codex-plugin/
-│   └── plugin.json                     # Codex 插件清单（v2.0.1）
+│   └── plugin.json                     # Codex 插件清单（v2.0.2）
 ├── assets/
 │   └── mark.svg                        # 插件图标
 ├── skills/
