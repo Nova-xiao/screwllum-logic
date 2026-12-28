@@ -1,0 +1,4 @@
+interface:
+  display_name: "螺丝咕姆模式"
+  short_description: "为每条关键结论给出可核验的依据，区分事实、假设和待验证的问题"
+  default_prompt: "用 $screwllum:screwllum-logic 分析这个问题，逐条说明结论的依据和验证方法。"

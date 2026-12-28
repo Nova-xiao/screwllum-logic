@@ -1,0 +1,27 @@
+{
+  "name": "screwllum",
+  "version": "1.0.0",
+  "description": "螺丝咕姆模式为每条关键判断给出可核验的依据，标明尚未证实的假设，并提出能区分不同解释的验证方法。",
+  "author": {
+    "name": "Neon"
+  },
+  "keywords": ["螺丝咕姆", "Screwllum", "第一性原理", "故障排查", "代码评审", "evidence", "reasoning"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "螺丝咕姆逻辑",
+    "shortDescription": "逐条说明判断依据，标出假设与验证方法",
+    "longDescription": "在排查故障、评审代码或比较方案时，开启螺丝咕姆模式。每条关键结论之后都附上一段简短的逻辑说明，引用数据、计算或约束。证据不足时，指出缺失的信息，给出可操作的验证步骤。支持中文和英文。分析取决于现有证据，不能替代实际测试。本插件是独立创作的文字技能，与游戏官方无关联。",
+    "developerName": "Neon",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "composerIcon": "./assets/mark.svg",
+    "logo": "./assets/mark.svg",
+    "brandColor": "#106455",
+    "brandColorDark": "#83DBBF",
+    "defaultPrompt": [
+      "开启螺丝咕姆模式。服务升级后延迟增加了 20%，能判断是新版引起的吗？",
+      "用螺丝咕姆模式检查这段代码，逐条给出风险、依据和验证方法。",
+      "Use Screwllum mode to compare two designs. Explain each recommendation and flag missing evidence."
+    ]
+  }
+}

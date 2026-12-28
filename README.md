@@ -1,33 +1,49 @@
-# screwllum-logic
+# 螺丝咕姆逻辑（screwllum-logic）`v1.0.0`
 
-一个受「螺丝咕姆」启发的 Agent Skill：要求模型在输出每一条结论、判断或建议后，必须紧跟一句 **`逻辑：……`** 暴露其底层推导过程，并禁止同义反复与空泛形容词，从而倒逼模型整理思路、减少拍脑袋式回答。
+<p align="center">
+  <img src="./assets/mark.svg" alt="螺丝咕姆逻辑图标" width="96" />
+</p>
 
-兼容 **Antigravity**、**Claude Code** 和 **OpenAI Codex CLI**。
+一个受「螺丝咕姆」启发的跨平台 Agent Skill & Codex 插件：要求模型在输出每条关键结论、归因或建议后，紧跟一句 **`逻辑：……`**（英文 `Logic:`）给出可核验的依据，区分事实与假设，并在证据不足时给出最小验证步骤。
+
+兼容 **Codex（插件市场 & Skill）**、**Antigravity** 和 **Claude Code**。
+
+## 仓库结构
+
+```text
+.
+├── .codex-plugin/
+│   └── plugin.json                     # Codex 插件清单（v1.0.0）
+├── assets/
+│   └── mark.svg                        # 插件图标
+├── skills/
+│   └── screwllum-logic/
+│       ├── SKILL.md                    # 技能正文（Codex 插件入口）
+│       └── agents/
+│           └── openai.yaml             # Codex UI 元数据与默认提示词
+├── SKILL.md                            # 根目录同步副本（便于直接 clone 为单技能）
+└── README.md
+```
 
 ## 核心机制
 
-- **一结论，一逻辑**：凡涉及判断、归因、方案推荐、架构设计或决策权衡，每条论断后紧跟 `逻辑：……`。
-- **反伪逻辑护栏**：禁止“因为更好/更优雅”等空泛说辞或同义反复，必须给出事实前提、因果链条或代价对比。
-- **先证伪，再立论**：推导无法闭环时禁止圆谎，主动降级为 `存疑：` 并指出缺失前提。
-- **实用边界**：代码内部与简单寒暄不强行套用，避免干扰代码执行与信息密度。
+- **一结论，一逻辑**：每条核心判断、归因或建议后紧跟 `逻辑：……`，引用事实、定义、因果机制、计算或可量化约束，禁止同义反复与空泛形容词。
+- **区分事实与假设**：证据不足时标为 `存疑` 或 `假设`，说明缺失信息，并给出能区分不同解释的最小验证步骤。
+- **按任务自适应**：代码、命令与指定交付格式之外再做逻辑说明；日常寒暄与简单查值保持简洁。
 
 ## 安装方式
 
-### Antigravity
+### 1. Codex 插件（本地个人市场）
+
+将本仓库克隆到 `~/.codex/plugins/screwllum`：
 
 ```bash
-git clone https://github.com/Nova-xiao/screwllum-logic.git ~/.gemini/config/skills/screwllum-logic
+git clone https://github.com/Nova-xiao/screwllum-logic.git ~/.codex/plugins/screwllum
 ```
 
-### Claude Code
+并在 `~/.agents/plugins/marketplace.json` 中注册该插件（`path: "./.codex/plugins/screwllum"`），即可在 Codex 中通过 `$screwllum:screwllum-logic` 调用。
 
-```bash
-git clone https://github.com/Nova-xiao/screwllum-logic.git ~/.claude/skills/screwllum-logic
-```
-
-手动调用：`/screwllum-logic`
-
-### OpenAI Codex CLI
+### 2. Codex CLI（单 Skill 方式）
 
 ```bash
 git clone https://github.com/Nova-xiao/screwllum-logic.git ~/.agents/skills/screwllum-logic
@@ -35,19 +51,29 @@ git clone https://github.com/Nova-xiao/screwllum-logic.git ~/.agents/skills/scre
 
 手动调用：`$screwllum-logic`
 
-### 多工具共享同一份配置（推荐）
-
-先克隆到任意一个目录（例如 `~/.gemini/config/skills/screwllum-logic`），再用软链接同步给其余工具：
+### 3. Antigravity
 
 ```bash
-mkdir -p ~/.claude/skills ~/.agents/skills
-ln -s ~/.gemini/config/skills/screwllum-logic ~/.claude/skills/screwllum-logic
-ln -s ~/.gemini/config/skills/screwllum-logic ~/.agents/skills/screwllum-logic
+git clone https://github.com/Nova-xiao/screwllum-logic.git ~/.gemini/config/skills/screwllum-logic
 ```
+
+### 4. Claude Code
+
+```bash
+git clone https://github.com/Nova-xiao/screwllum-logic.git ~/.claude/skills/screwllum-logic
+```
+
+手动调用：`/screwllum-logic`
 
 ## 效果示例
 
-> 肯定，建议将此处的递归实现重构为显式栈的迭代实现。  
-> **逻辑：** 当前输入树的深度不受控且存在退化为链表的可能；在默认调用栈深度有限的运行环境中，递归深度与节点数呈线性增长，会直接触发栈溢出，而将状态迁移至堆内存的显式栈可将空间上限从受限的调用栈转移至可用堆内存。
+> 用户问：「加缓存后，单次测试从每秒 800 个请求升到 1,000 个。可以认定缓存带来了 25% 提升吗？」
 >
-> **推论：** 请先确认输入数据的最大深度约束；若无硬性上限，则按迭代方案修改。
+> 肯定，这两次测量的吞吐量相差 25%。  
+> 逻辑：以原值为基准，(1,000 − 800) ÷ 800 = 25%。
+>
+> 存疑，目前还无法把这 25% 全部归因于缓存。  
+> 逻辑：每种配置只有一次测量，且未说明并发数和请求分布是否相同，这些因素也会影响吞吐量。
+>
+> 建议固定并发数和请求序列，在相同预热条件下交替开关缓存，重复测量吞吐量和命中率。  
+> 逻辑：若开启缓存后的增幅持续超过同一配置下的波动，且确有缓存命中，缓存改善吞吐量的解释就有了更强的支持。
