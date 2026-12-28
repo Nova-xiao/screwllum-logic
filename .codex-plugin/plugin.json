@@ -1,6 +1,6 @@
 {
   "name": "screwllum",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "螺丝咕姆模式为每条关键判断给出可核验的依据，标明尚未证实的假设，并提出能区分不同解释的验证方法。",
   "author": {
     "name": "Neon"
